@@ -1,0 +1,18 @@
+.ingredient-img {
+  width: 70px;
+  height: 70px;
+
+  object-fit: cover;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+h3{
+    color: #0E0086;
+}
+
+button {
+  font-weight: bold;
+}

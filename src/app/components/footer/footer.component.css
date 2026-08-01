@@ -1,0 +1,13 @@
+.footer {
+  text-align: center;
+  padding: 12px 0;
+  border-top: 1px solid #fdf2e0;
+  background-color: #fff;
+}
+
+.footer p {
+  margin: 0;
+  color: #feb850;
+  font-size: 14px;
+  font-style: italic;
+}

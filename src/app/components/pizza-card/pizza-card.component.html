@@ -1,0 +1,79 @@
+<!-- <div class="card h-100 shadow-sm">
+  <img [src]="pizza.image" class="card-img-top" [alt]="pizza.name" />
+
+  <div class="card-body">
+    <h5>{{ pizza.name }}</h5>
+
+    <p class="text-muted">
+      {{ pizza.description }}
+    </p>
+
+    <p>
+      <strong>Type :</strong>
+      {{ pizza.type | uppercase }}
+    </p>
+
+    <h5 class="text-success">₹{{ pizza.price }}</h5>
+
+    <button class="btn btn-danger w-100">Add to Cart</button>
+  </div>
+</div> -->
+
+<div class="card h-100 shadow-sm">
+  <div class="row g-0 p-2 align-items-center">
+    <!-- Pizza Details -->
+    <div class="col-12 col-md-3 text-center mb-3 mb-md-0">
+      <h5>{{ pizza.name }}</h5>
+
+      <span class="badge bg-success me-2" *ngIf="pizza.type == 'veg'">
+        VEG
+      </span>
+
+      <span class="badge bg-danger" *ngIf="pizza.type == 'nonveg'">
+        NON VEG
+      </span>
+
+      <h5 class="text-dark mt-3">₹{{ pizza.price }}</h5>
+    </div>
+
+    <!-- Description -->
+    <div class="col-12 col-md-5">
+      <div class="card-body">
+        <p><strong>Description:</strong> {{ pizza.description }}</p>
+
+        <p>
+          <strong>Ingredients:</strong>
+          {{ pizza.ingredients.join(", ") }}
+        </p>
+
+        <p>
+          <strong>Toppings:</strong>
+          {{ pizza.topping.join(", ") }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Image & Buttons -->
+    <div class="col-12 col-md-4 text-center">
+      <img
+        [src]="pizza.image"
+        class="img-fluid rounded mb-3"
+        [alt]="pizza.name"
+      />
+
+      <button
+        class="btn w-75 mb-2"
+        (click)="addToCart()"
+      >
+        Add To Cart
+      </button>
+
+      <button
+        class="btn w-75"
+        (click)="customizePizza()"
+      >
+        Customize
+      </button>
+    </div>
+  </div>
+</div>

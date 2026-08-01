@@ -1,0 +1,95 @@
+/* Navbar */
+
+.custom-navbar{
+    background:#000;
+    min-height:70px;
+    padding:0;
+}
+
+/* Brand */
+
+.navbar-brand{
+    display:flex;
+    align-items:center;
+    text-decoration:none;
+}
+
+/* Pizzeria Text */
+
+.brand-text{
+    color:white;
+    font-size:2rem;
+    font-weight:300;
+    margin-right:15px;
+}
+
+/* Vertical Divider */
+
+.divider{
+    width:1px;
+    height:70px;
+    background:#444;
+    margin-right:15px;
+}
+
+/* Logo */
+
+.logo{
+    width:55px;
+    height:55px;
+    object-fit:contain;
+}
+
+/* Navigation */
+
+.nav-link{
+    color:white;
+    font-size:1.2rem;
+    margin-left:15px;
+    transition:.3s;
+}
+
+.nav-link:hover{
+    color:#ffc107;
+}
+
+.nav-link.active{
+    color:#ffc107 !important;
+}
+
+/* Shopping Cart Button */
+
+.cart-btn{
+    background:#FFB128;
+    color:white;
+    border-radius:3px;
+    padding:10px 18px;
+    font-weight:500;
+}
+
+.cart-btn:hover{
+    background:#fda816;
+    color:white;
+}
+
+/* Mobile */
+
+@media(max-width:991px){
+
+    .divider{
+        display:none;
+    }
+
+    .navbar-brand{
+        margin-bottom:10px;
+    }
+
+    .nav-link{
+        margin-left:0;
+    }
+
+    .cart-btn{
+        margin-top:10px;
+    }
+
+}

@@ -1,0 +1,172 @@
+<div class="container my-5">
+  <div *ngIf="cartItems.length > 0; else emptyCart">
+    <div class="row">
+      <!-- Left Section -->
+
+      <div class="col-lg-8 mb-4">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h2 class="mb-4">My Cart</h2>
+
+            <div
+              class="cart-item"
+              *ngFor="let item of cartItems; let i = index"
+            >
+              <div class="row align-items-center gy-3">
+                <!-- Pizza Image -->
+
+                <div class="col-md-2 text-center">
+                  <img
+                    [src]="item.pizza.image"
+                    class="img-fluid pizza-image"
+                    [alt]="item.pizza.name"
+                  />
+                </div>
+
+                <!-- Pizza Details -->
+
+                <div class="col-12 col-md-4 text-center text-md-start">
+                  <div class="d-flex align-items-between">
+                    <div class="me-2 pt-1">
+                      <span
+                        class="badge bg-success"
+                        *ngIf="item.pizza.type == 'veg'"
+                      >
+                        VEG
+                      </span>
+                      <span
+                        class="badge bg-danger"
+                        *ngIf="item.pizza.type == 'nonveg'"
+                      >
+                        NON VEG
+                      </span>
+                    </div>
+
+                    <!-- Right Side: Pizza Details -->
+                    <div>
+                      <h5 class="mb-1">
+                        {{ item.pizza.name }}
+                      </h5>
+
+                      <p class="text-muted mb-1">₹{{ item.pizza.price }}</p>
+
+                      <div
+                        *ngIf="item.extraIngredients.length > 0"
+                        class="mt-2"
+                      >
+                        <small class="fw-bold">Extras:</small>
+                        <ul class="mb-0 ps-3">
+                          <li *ngFor="let ingredient of item.extraIngredients">
+                            {{ ingredient.name }}
+                          </li>
+                        </ul>
+                        
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Quantity -->
+
+                <div class="col-6 col-md-3 text-center">
+                  <button
+                    class="btn btn-outline-secondary btn-sm"
+                    (click)="decreaseQuantity(i)"
+                  >
+                    -
+                  </button>
+
+                  <span class="mx-3 fw-bold">
+                    {{ item.quantity }}
+                  </span>
+
+                  <button
+                    class="btn btn-outline-secondary btn-sm"
+                    (click)="increaseQuantity(i)"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <!-- Price -->
+
+                <div class="col-4 col-md-2 text-center text-md-end">
+                  <small class="d-block">
+                    Pizza : ₹{{ item.pizza.price * item.quantity }}
+                  </small>
+
+                  <small class="d-block">
+                    Extras : ₹{{ getIngredientPrice(item) }}
+                  </small>
+                </div>
+
+                <!-- Remove -->
+
+                <div class="col-2 col-md-1 text-center">
+                  <button
+                    class="btn btn-link text-danger"
+                    (click)="removeItem(i)"
+                  >
+                    <i class="bi bi-trash-fill"></i>
+                  </button>
+                </div>
+              </div>
+
+              <hr />
+            </div>
+            <p class="text-end fw-bold">Sub Total: ₹{{ getPizzaTotal() }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Section -->
+
+      <div class="col-12 col-lg-4 mt-4 mt-lg-0">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h4 class="mb-4">Order Summary</h4>
+
+            <div class="d-flex justify-content-between mb-3">
+              <span>Pizza</span>
+
+              <span>₹{{ getPizzaTotal() }}</span>
+            </div>
+
+            <div class="d-flex justify-content-between mb-3">
+              <span>Ingredients</span>
+
+              <span>₹{{ getIngredientTotal() }}</span>
+            </div>
+
+            <hr />
+
+            <div class="d-flex justify-content-between">
+              <h5>Total</h5>
+
+              <h5>₹{{ getGrandTotal() }}</h5>
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+              <button class="btn btn-warning" (click)="placeOrder()">
+                Place Order
+              </button>
+
+              <button class="btn btn-dark" (click)="clearCart()">
+                Clear Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ng-template #emptyCart>
+    <div class="text-center py-5">
+      <h2>Your Cart is Empty</h2>
+
+      <p class="text-muted">Add your favourite pizzas to continue shopping.</p>
+
+      <a routerLink="/order-pizza" class="btn btn-warning"> Order Pizza </a>
+    </div>
+  </ng-template>
+</div>
